@@ -1,4 +1,4 @@
-# Short-range-correlation inference from CSHINE Sn+Sn gamma spectra
+# CSHINE Sn+Sn Hard-Photon Short-Range-Correlation Inference
 
 This project organizes the forward-model analysis used to constrain the
 high-momentum-tail fraction in $^{124}$Sn from bremsstrahlung gamma-ray spectra

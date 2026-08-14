@@ -116,5 +116,8 @@ The current state is therefore **IBUU-output post-processing, detector-response
 folding, nine-spectrum shape likelihood, experimental-variation aggregation,
 final weighted fitting, fitted-boundary no-HMT significance, the 4 MeV
 main-display tables, and the fast-coincidence producer/consumer branch
-numerically closed from registered inputs to thesis figures, with the public
-candidate source tree ready for repository creation after user approval**.
+numerically closed from registered inputs to thesis figures**. The public
+repository is available at
+<https://github.com/JunhuaiXu/cshine-snsn-src-inference>. The dissertation
+citation identifies the exact public commit used for its code description and
+numerical validation record.
