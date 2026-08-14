@@ -1,0 +1,11 @@
+# Paths are resolved relative to this manifest. Optional digest/size fields may be left empty.
+order	spectrum_id	role	calibration_date	high_energy_relation	path	sha256	size_bytes
+0	central_0308_linear	center	0308	Linear	../data/experiment/central_0308_linear/spectrum_110.root	auto	auto
+1	variation_0303_linear	variation	0303	Linear	../data/experiment/variation_0303_linear/spectrum_110.root	auto	auto
+2	variation_0305_linear	variation	0305	Linear	../data/experiment/variation_0305_linear/spectrum_110.root	auto	auto
+3	variation_0308_thu04	variation	0308	THU04	../data/experiment/variation_0308_thu04/spectrum_110.root	auto	auto
+4	variation_0303_thu04	variation	0303	THU04	../data/experiment/variation_0303_thu04/spectrum_110.root	auto	auto
+5	variation_0305_thu04	variation	0305	THU04	../data/experiment/variation_0305_thu04/spectrum_110.root	auto	auto
+6	variation_0308_thu02	variation	0308	THU02	../data/experiment/variation_0308_thu02/spectrum_110.root	auto	auto
+7	variation_0303_thu02	variation	0303	THU02	../data/experiment/variation_0303_thu02/spectrum_110.root	auto	auto
+8	variation_0305_thu02	variation	0305	THU02	../data/experiment/variation_0305_thu02/spectrum_110.root	auto	auto
