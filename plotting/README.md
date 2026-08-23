@@ -75,7 +75,10 @@ python3 plotting/plot_hmt_likelihood.py \
 ```
 
 The full-precision, numerically validated likelihood product has been used to
-generate the figure adopted in Thesis Section 5.5.3.
+generate the figure adopted in Thesis Section 5.5.3.  The plotting style is
+scaled for its final thesis width: it uses the compact
+`Delta_0 ell(R_HMT)` label, enlarged points and interval guides, and an opaque
+in-panel legend.  These display choices do not alter the shared fit result.
 
 ## Fast-coincidence background cross-check
 
@@ -126,4 +129,7 @@ python3 plotting/plot_fast_background_cross_check.py \
 `treeSysErr:FLikeValue` product. The historical
 environment reproduces 18.0482% and a 2.7568-percentage-point one-sigma
 half-width, which round to the published `(18.0 +/- 2.8)%` result used in
-Thesis Section 5.6.
+Thesis Section 5.6.  Both panel legends are kept inside reserved blank regions
+of the axes, and the thesis-scale canvas enlarges markers and line samples;
+the experiment table, theory curves, likelihood points, and fit remain
+unchanged.

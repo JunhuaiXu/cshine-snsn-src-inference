@@ -108,14 +108,8 @@ python3 analysis/hmt_inference/fit_hmt_likelihood.py \
 ```
 
 The corresponding likelihood figure is generated from the same table and
-shared fit implementation:
-
-```bash
-python3 plotting/plot_hmt_likelihood.py \
-  --input results/hmt_likelihood/flikeDATA.txt \
-  --output results/hmt_likelihood/final_fit/hmt_likelihood.pdf \
-  --metadata results/hmt_likelihood/final_fit/hmt_likelihood_figure.json
-```
+shared fit implementation. The plotting command and figure-specific input
+contract are maintained in [`plotting/README.md`](plotting/README.md).
 
 The independent fast-coincidence downstream products are generated directly
 from the M11 handoff and the registered folded-theory tree:
@@ -134,17 +128,9 @@ required inputs are documented in [`REPRODUCE.md`](REPRODUCE.md). The program
 writes a hash-bound JSON comparison record and fails when any tolerance is
 exceeded.
 
-Render those corrected products with:
-
-```bash
-python3 plotting/plot_fast_background_cross_check.py \
-  --experiment results/fast_background/direct/ExpDATA.txt \
-  --theory results/fast_background/direct/BUUDATA.txt \
-  --likelihood-table results/fast_background/direct/likelihood_values.tsv \
-  --statistical-error-divisor 1 \
-  --output results/fast_background/fast_background_cross_check.pdf \
-  --metadata results/fast_background/fast_background_cross_check.json
-```
+The corrected products are rendered by the figure entry documented in
+[`plotting/README.md`](plotting/README.md); that file is the sole authority for
+plotting options and figure-output paths.
 
 ## Reproducibility boundary
 

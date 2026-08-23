@@ -242,16 +242,18 @@ def make_figure(experiment, theory, hmt_percent, log_likelihood, fit, output_pat
             "mathtext.fontset": "dejavusans",
             "axes.unicode_minus": False,
             "axes.linewidth": 1.1,
-            "font.size": 11.5,
-            "axes.labelsize": 15,
-            "xtick.labelsize": 11.5,
-            "ytick.labelsize": 11.5,
-            "legend.fontsize": 10.5,
+            "font.size": 12.5,
+            "axes.labelsize": 15.5,
+            "xtick.labelsize": 12.5,
+            "ytick.labelsize": 12.5,
+            "legend.fontsize": 11.8,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
         }
     )
-    figure, axes = plt.subplots(1, 2, figsize=(12.2, 4.8))
+    # The figure is inserted at full thesis text width.  A compact source
+    # canvas prevents excessive down-scaling of text, markers, and line keys.
+    figure, axes = plt.subplots(1, 2, figsize=(9.4, 4.2))
 
     spectrum_axis = axes[0]
     theory_handles = []
@@ -261,7 +263,7 @@ def make_figure(experiment, theory, hmt_percent, log_likelihood, fit, output_pat
             theory[:, index + 1],
             color=COLORS[index],
             linestyle=LINESTYLES[index],
-            linewidth=1.8,
+            linewidth=2.2,
             label=r"${:.0f}\%$".format(hmt_value),
         )
         theory_handles.append(line)
@@ -271,9 +273,10 @@ def make_figure(experiment, theory, hmt_percent, log_likelihood, fit, output_pat
         yerr=experiment[:, 2],
         fmt="o",
         color="black",
-        markersize=4.2,
-        elinewidth=1.1,
-        capsize=2.4,
+        markersize=5.8,
+        elinewidth=1.5,
+        capsize=3.0,
+        capthick=1.2,
         label="Experiment",
         zorder=3,
     )
@@ -282,16 +285,29 @@ def make_figure(experiment, theory, hmt_percent, log_likelihood, fit, output_pat
     spectrum_axis.set_ylim(1.0, 3.0e4)
     spectrum_axis.set_xlabel(r"$E_{\gamma}^{\mathrm{c.m.}}$ (MeV)")
     spectrum_axis.set_ylabel("Counts")
+    # Matplotlib fills multi-column legends by column.  This ordering displays
+    # rows as Experiment/0%, 10%/20%, and 30%/40%.  The two-column box stays in
+    # the reserved upper-right band without covering the low-energy data.
     spectrum_axis.legend(
-        handles=[experiment_handle] + theory_handles,
-        labels=["Experiment"]
-        + [r"${:.0f}\%$".format(value) for value in HMT_DISPLAY_PERCENT],
+        handles=[
+            experiment_handle,
+            theory_handles[1],
+            theory_handles[3],
+            theory_handles[0],
+            theory_handles[2],
+            theory_handles[4],
+        ],
+        labels=["Experiment", r"$10\%$", r"$30\%$", r"$0\%$", r"$20\%$", r"$40\%$"],
         title=r"$R_{\mathrm{HMT}}$",
         loc="upper right",
+        bbox_to_anchor=(0.98, 0.97),
         frameon=False,
         ncol=2,
-        columnspacing=1.0,
-        handlelength=2.2,
+        columnspacing=0.6,
+        handlelength=1.8,
+        handletextpad=0.5,
+        labelspacing=0.35,
+        borderpad=0.35,
     )
     spectrum_axis.text(
         0.04,
@@ -300,7 +316,7 @@ def make_figure(experiment, theory, hmt_percent, log_likelihood, fit, output_pat
         transform=spectrum_axis.transAxes,
         ha="left",
         va="top",
-        fontsize=14,
+        fontsize=16,
         fontweight="bold",
     )
 
@@ -311,7 +327,7 @@ def make_figure(experiment, theory, hmt_percent, log_likelihood, fit, output_pat
         relative_likelihood,
         "o",
         color="#1f5f99",
-        markersize=5.5,
+        markersize=7.0,
         label="Likelihood values",
         zorder=3,
     )
@@ -329,7 +345,7 @@ def make_figure(experiment, theory, hmt_percent, log_likelihood, fit, output_pat
         fit_y,
         color="#1f5f99",
         linestyle="--",
-        linewidth=1.7,
+        linewidth=2.3,
         label="Quadratic fit",
         zorder=2,
     )
@@ -343,18 +359,18 @@ def make_figure(experiment, theory, hmt_percent, log_likelihood, fit, output_pat
             level,
             lower,
             upper,
-            colors="black",
+            colors="#4d4d4d",
             linestyles="--",
-            linewidth=0.9,
+            linewidth=1.1,
             zorder=1,
         )
         likelihood_axis.vlines(
             (lower, upper),
             likelihood_y_min,
             level,
-            colors="black",
+            colors="#4d4d4d",
             linestyles="--",
-            linewidth=0.9,
+            linewidth=1.1,
             zorder=1,
         )
         likelihood_axis.text(
@@ -363,29 +379,41 @@ def make_figure(experiment, theory, hmt_percent, log_likelihood, fit, output_pat
             r"${}\sigma$".format(interval["sigma_level"]),
             ha="left",
             va="center",
-            fontsize=10.5,
+            fontsize=12.5,
         )
     likelihood_axis.set_xlim(-1.0, 43.0)
-    likelihood_axis.set_ylim(likelihood_y_min, maximum_relative + 4.0)
+    # Reserve a narrow band above the likelihood maximum for the in-panel
+    # legend, keeping it clear of both the fitted curve and the data points.
+    likelihood_axis.set_ylim(likelihood_y_min, maximum_relative + 8.0)
     likelihood_axis.set_xticks(np.arange(0.0, 41.0, 5.0))
     likelihood_axis.set_xlabel(r"$R_{\mathrm{HMT}}$ (%)")
     likelihood_axis.set_ylabel(r"$\Delta_0\ell(R_{\mathrm{HMT}})$")
-    likelihood_axis.legend(loc="lower center", frameon=False, ncol=2)
+    likelihood_axis.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.50, 0.96),
+        frameon=False,
+        ncol=2,
+        fontsize=11.2,
+        handlelength=1.8,
+        handletextpad=0.5,
+        columnspacing=0.8,
+        borderpad=0.35,
+    )
     likelihood_axis.text(
         0.04,
-        0.94,
+        0.79,
         "(b)",
         transform=likelihood_axis.transAxes,
         ha="left",
         va="top",
-        fontsize=14,
+        fontsize=16,
         fontweight="bold",
     )
 
     for axis in axes:
         axis.tick_params(which="both", direction="in", top=True, right=True)
         axis.minorticks_on()
-    figure.subplots_adjust(left=0.075, right=0.985, bottom=0.16, top=0.97, wspace=0.28)
+    figure.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.965, wspace=0.34)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(str(output_path))
     plt.close(figure)

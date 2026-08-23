@@ -91,39 +91,41 @@ def main():
             "mathtext.fontset": "dejavusans",
             "axes.unicode_minus": False,
             "axes.linewidth": 1.1,
-            "font.size": 13,
-            "axes.labelsize": 18,
-            "xtick.labelsize": 14,
-            "ytick.labelsize": 14,
-            "legend.fontsize": 13,
+            "font.size": 13.5,
+            "axes.labelsize": 17,
+            "xtick.labelsize": 13.5,
+            "ytick.labelsize": 13.5,
+            "legend.fontsize": 13.5,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
         }
     )
 
-    figure, axis = plt.subplots(figsize=(8.0, 6.0))
+    # Keep the source canvas close to its final thesis size so that labels,
+    # markers, and line samples remain legible after LaTeX scaling.
+    figure, axis = plt.subplots(figsize=(7.2, 5.2))
     color = "#1f5f99"
-    axis.errorbar(
+    likelihood_handle = axis.errorbar(
         HMT_PERCENT,
         likelihood,
         yerr=systematic_uncertainty,
         fmt="o",
         color=color,
-        markersize=6.5,
-        elinewidth=1.5,
-        capsize=3.5,
-        capthick=1.2,
+        markersize=8.0,
+        elinewidth=1.8,
+        capsize=4.0,
+        capthick=1.4,
         label="Likelihood values",
         zorder=3,
     )
 
     fit_x = np.linspace(float(HMT_PERCENT[0]), float(HMT_PERCENT[-1]), 401)
-    axis.plot(
+    fit_handle, = axis.plot(
         fit_x,
         np.polyval(coefficients, fit_x),
         color=color,
         linestyle="--",
-        linewidth=1.8,
+        linewidth=2.4,
         label="Quadratic fit",
         zorder=2,
     )
@@ -139,18 +141,18 @@ def main():
             level,
             lower,
             upper,
-            colors="black",
+            colors="#4d4d4d",
             linestyles="--",
-            linewidth=1.0,
+            linewidth=1.1,
             zorder=1,
         )
         axis.vlines(
             (lower, upper),
             0.0,
             level,
-            colors="black",
+            colors="#4d4d4d",
             linestyles="--",
-            linewidth=1.0,
+            linewidth=1.1,
             zorder=1,
         )
         axis.text(
@@ -159,19 +161,28 @@ def main():
             r"${}\sigma$".format(interval["sigma_level"]),
             ha="left",
             va="center",
-            fontsize=12.5,
+            fontsize=13.0,
         )
 
-    axis.set_xlabel(r"$R_{\mathrm{HMT}}$ (\%)")
-    axis.set_ylabel(
-        r"$\ln L'(R_{\mathrm{HMT}})-\ln L'(R_{\mathrm{HMT}}=0)$"
-    )
+    axis.set_xlabel(r"$R_{\mathrm{HMT}}$ (%)")
+    axis.set_ylabel(r"$\Delta_0\ell(R_{\mathrm{HMT}})$")
     axis.set_xlim(-1.0, 43.0)
     axis.set_ylim(0.0, 62.0)
     axis.set_xticks(np.arange(0.0, 41.0, 5.0))
     axis.tick_params(which="both", direction="in", top=True, right=True)
     axis.minorticks_on()
-    axis.legend(loc="lower center", frameon=False, ncol=2)
+    axis.legend(
+        handles=[likelihood_handle, fit_handle],
+        labels=["Likelihood values", "Quadratic fit"],
+        loc="lower center",
+        frameon=True,
+        framealpha=0.94,
+        facecolor="white",
+        edgecolor="none",
+        ncol=2,
+        handlelength=2.3,
+        columnspacing=1.4,
+    )
     figure.tight_layout()
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
